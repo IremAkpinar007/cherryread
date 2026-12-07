@@ -12,7 +12,7 @@
   <title>CherryRead - Birlikte Kitap Oku</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
-- {
+    * {
       box-sizing: border-box;
       -webkit-tap-highlight-color: transparent;
     }
@@ -67,11 +67,10 @@
 </head>
 <body class="min-h-screen flex justify-center bg-rose-100/70">
 
-  <!-- Main Mobile Shell -->
   <div id="app-shell" class="w-full max-w-[440px] min-h-screen bg-[#FFF8F9] shadow-2xl shadow-rose-900/10 flex flex-col relative overflow-hidden">
 
-    <!-- ==================== INCOMING NUDGE / NOTIFICATION BANNER ==================== -->
-    <div id="notification-banner" class="hidden fixed top-3 left-1/2 -translate-x-1/2 w-[92%] max-w-[408px] z-50 bg-white border-2 border-rose-400 rounded-3xl p-3.5 shadow-2xl shadow-rose-500/25 animate-pop">
+    <!-- ==================== MERKEZİ BİLDİRİM BANNERI ==================== -->
+    <div id="notification-banner" class="hidden fixed top-3 left-0 right-0 mx-auto w-[calc(100%-32px)] max-w-[408px] z-50 bg-white border-2 border-rose-400 rounded-3xl p-3.5 shadow-2xl shadow-rose-500/25 animate-pop">
       <div class="flex items-center gap-3">
         <div id="banner-avatar" class="w-11 h-11 rounded-2xl bg-rose-100 p-1.5 flex items-center justify-center shrink-0"></div>
         <div class="flex-1 min-w-0">
@@ -87,7 +86,7 @@
       </div>
     </div>
 
-    <!-- ==================== ONBOARDING / ROOM GATE SCREEN ==================== -->
+    <!-- ==================== ODA GİRİŞ EKRANI ==================== -->
     <div id="room-gate-screen" class="fixed inset-0 z-40 bg-gradient-to-b from-rose-100 via-[#FFF5F7] to-white flex justify-center overflow-y-auto">
       <div class="w-full max-w-[440px] px-5 py-7 flex flex-col justify-between min-h-screen">
         <div class="text-center space-y-2 pt-2">
@@ -111,7 +110,7 @@
         <div class="bg-white rounded-3xl p-5 border border-rose-100 shadow-xl shadow-rose-200/50 space-y-4 my-4">
           <div>
             <label class="text-xs font-extrabold text-rose-700 block mb-1.5">1. Takma Adın</label>
-            <input type="text" id="gate-nickname-input" maxlength="18" placeholder="Örn: Zeynep, Ece, Mert..." class="w-full bg-rose-50/80 border-2 border-rose-200 rounded-2xl px-4 py-3 text-sm font-extrabold text-rose-950 placeholder:text-rose-300 focus:outline-none focus:border-rose-500" />
+            <input type="text" id="gate-nickname-input" maxlength="18" placeholder="Örn: İrem, Ece, Mert..." class="w-full bg-rose-50/80 border-2 border-rose-200 rounded-2xl px-4 py-3 text-sm font-extrabold text-rose-950 placeholder:text-rose-300 focus:outline-none focus:border-rose-500" />
           </div>
 
           <div>
@@ -120,7 +119,7 @@
           </div>
 
           <div class="pt-1 space-y-3">
-            <button onclick="createNewRoom()" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-rose-500 to-red-600 text-white font-black text-sm shadow-lg shadow-rose-300/70 hover:brightness-105 active:scale-95 transition flex items-center justify-center gap-2">
+            <button id="btn-create-room" onclick="createNewRoom()" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-rose-500 to-red-600 text-white font-black text-sm shadow-lg shadow-rose-300/70 hover:brightness-105 active:scale-95 transition flex items-center justify-center gap-2">
               <span>✨</span>
               <span>Yeni Özel Oda Oluştur</span>
             </button>
@@ -133,7 +132,7 @@
 
             <div class="flex gap-2">
               <input type="text" id="gate-room-code-input" maxlength="6" placeholder="6 HANELİ KOD" class="flex-1 bg-rose-50 border-2 border-rose-200 rounded-2xl px-3.5 py-3 text-center text-sm font-black uppercase tracking-[0.2em] text-rose-950 placeholder:text-rose-300 placeholder:tracking-normal focus:outline-none focus:border-rose-500" />
-              <button onclick="joinExistingRoom()" class="px-5 py-3 rounded-2xl bg-rose-100 hover:bg-rose-200 text-rose-700 font-black text-sm active:scale-95 transition shrink-0">
+              <button id="btn-join-room" onclick="joinExistingRoom()" class="px-5 py-3 rounded-2xl bg-rose-100 hover:bg-rose-200 text-rose-700 font-black text-sm active:scale-95 transition shrink-0">
                 Katıl →
               </button>
             </div>
@@ -146,7 +145,7 @@
       </div>
     </div>
 
-    <!-- ==================== PERSISTENT TOP HEADER ==================== -->
+    <!-- ==================== ÜST BAŞLIK ==================== -->
     <header class="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-rose-100 px-4 py-3 flex items-center justify-between gap-2">
       <div class="flex items-center gap-2 min-w-0">
         <div class="w-9 h-9 rounded-2xl bg-gradient-to-br from-rose-500 to-red-600 flex items-center justify-center shadow-sm shrink-0">
@@ -171,7 +170,6 @@
         </div>
       </div>
 
-      <!-- User Profile Pill & Streak -->
       <div class="flex items-center gap-1.5 shrink-0">
         <div class="bg-rose-50 border border-rose-200 px-2 py-1.5 rounded-2xl flex items-center gap-1" title="Okuma Serisi">
           <span class="text-xs">🔥</span>
@@ -184,13 +182,12 @@
       </div>
     </header>
 
-    <!-- ==================== MAIN SCROLLABLE CONTENT ==================== -->
+    <!-- ==================== ANA İÇERİK ==================== -->
     <main class="flex-1 overflow-y-auto no-scrollbar px-4 pt-4 pb-32 space-y-5">
 
-      <!-- ==================== TAB 1: ANA SAYFA ==================== -->
+      <!-- SEKME 1: ANA SAYFA -->
       <section id="tab-home" class="space-y-4 animate-pop">
 
-        <!-- Prominent "Senin Profilin" Card -->
         <div onclick="switchTab('profile')" class="bg-white rounded-3xl p-4 border-2 border-rose-100 shadow-sm flex items-center justify-between gap-3 cursor-pointer hover:border-rose-300 active:scale-[0.99] transition">
           <div class="flex items-center gap-3 min-w-0">
             <div id="home-my-avatar" class="w-12 h-12 rounded-2xl bg-rose-100 border-2 border-rose-200 p-1.5 flex items-center justify-center shrink-0"></div>
@@ -210,7 +207,6 @@
           </div>
         </div>
 
-        <!-- Room Partner & Nudge Section -->
         <div class="space-y-2">
           <div class="flex items-center justify-between px-1">
             <h2 class="text-xs font-black uppercase tracking-wider text-rose-500 flex items-center gap-1.5">
@@ -223,7 +219,6 @@
           <div id="room-members-list" class="space-y-3"></div>
         </div>
 
-        <!-- Quick "+ Sayfa Ekle" Card -->
         <div class="bg-white rounded-3xl p-4 border border-rose-100 shadow-sm space-y-3">
           <div class="flex items-center justify-between">
             <h3 class="text-sm font-black text-rose-950 flex items-center gap-1.5">
@@ -243,7 +238,6 @@
           </div>
         </div>
 
-        <!-- Reading Stopwatch ("Okuma Kronometresi") Card -->
         <div class="bg-white rounded-3xl p-5 border border-rose-100 shadow-sm space-y-4">
           <div class="flex items-center justify-between">
             <div>
@@ -274,7 +268,6 @@
           </div>
         </div>
 
-        <!-- Room Activity Feed -->
         <div class="bg-white rounded-3xl p-4 border border-rose-100 shadow-sm space-y-2.5">
           <h3 class="text-xs font-black uppercase tracking-wider text-rose-500 flex items-center gap-1.5">
             <span>🍒</span> Oda Hareketleri
@@ -283,7 +276,7 @@
         </div>
       </section>
 
-      <!-- ==================== TAB 2: KİTAPLIK (PASTEL SPINES ON WOODEN SHELVES) ==================== -->
+      <!-- SEKME 2: KİTAPLIK -->
       <section id="tab-books" class="hidden space-y-4 animate-pop">
         <div class="flex items-center justify-between">
           <div>
@@ -300,7 +293,7 @@
         <div id="bookshelves-container" class="space-y-6 pt-2"></div>
       </section>
 
-      <!-- ==================== TAB 3: PROFİL & ODA ==================== -->
+      <!-- SEKME 3: PROFİL & ODA -->
       <section id="tab-profile" class="hidden space-y-4 animate-pop">
         <div>
           <h2 class="text-xl font-black text-rose-950">Profil ve Özel Oda</h2>
@@ -375,8 +368,8 @@
       </section>
     </main>
 
-    <!-- ==================== BOTTOM NAVIGATION BAR ==================== -->
-    <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[440px] z-30 bg-white/95 backdrop-blur-md border-t border-rose-100 px-6 py-2.5 flex items-center justify-around">
+    <!-- ==================== ALT MENÜ ==================== -->
+    <nav class="fixed bottom-0 left-0 right-0 mx-auto w-full max-w-[440px] z-30 bg-white/95 backdrop-blur-md border-t border-rose-100 px-6 py-2.5 flex items-center justify-around">
       <button onclick="switchTab('home')" id="nav-home" class="flex flex-col items-center gap-1 text-rose-600 font-black transition">
         <span class="text-xl leading-none">🏠</span>
         <span class="text-[11px]">Ana Sayfa</span>
@@ -391,7 +384,7 @@
       </button>
     </nav>
 
-    <!-- ==================== MODAL 1: BOOK SPINE DETAILS ==================== -->
+    <!-- ==================== MODAL 1: KİTAP DETAYI ==================== -->
     <div id="modal-book-detail" class="hidden fixed inset-0 z-50 bg-rose-950/50 backdrop-blur-xs flex items-end sm:items-center justify-center p-4">
       <div class="w-full max-w-[400px] bg-white rounded-3xl p-5 shadow-2xl space-y-4 animate-pop">
         <div class="flex items-start justify-between gap-3">
@@ -435,7 +428,7 @@
       </div>
     </div>
 
-    <!-- ==================== MODAL 2: ADD NEW BOOK ==================== -->
+    <!-- ==================== MODAL 2: YENİ KİTAP EKLE ==================== -->
     <div id="modal-add-book" class="hidden fixed inset-0 z-50 bg-rose-950/50 backdrop-blur-xs flex items-end sm:items-center justify-center p-4">
       <div class="w-full max-w-[400px] bg-white rounded-3xl p-5 shadow-2xl space-y-4 animate-pop">
         <div class="flex items-center justify-between">
@@ -470,7 +463,7 @@
       </div>
     </div>
 
-    <!-- ==================== MODAL 3: NUDGE FRIEND ==================== -->
+    <!-- ==================== MODAL 3: ARKADAŞINI DÜRT ==================== -->
     <div id="modal-nudge" class="hidden fixed inset-0 z-50 bg-rose-950/50 backdrop-blur-xs flex items-end sm:items-center justify-center p-4">
       <div class="w-full max-w-[400px] bg-white rounded-3xl p-5 shadow-2xl space-y-4 animate-pop">
         <div class="flex items-center justify-between">
@@ -491,1117 +484,4 @@
         </div>
 
         <div class="flex gap-2 pt-1">
-          <input type="text" id="custom-nudge-input" maxlength="80" placeholder="Kendi tatlı mesajını yaz..." class="flex-1 bg-rose-50 border border-rose-200 rounded-2xl px-3.5 py-2.5 text-xs font-extrabold text-rose-950 focus:outline-none focus:border-rose-500" />
-          <button onclick="sendCustomNudge()" class="px-4 py-2.5 rounded-2xl bg-rose-600 text-white font-black text-xs active:scale-95 transition">Gönder</button>
-        </div>
-      </div>
-    </div>
-
-    <!-- ==================== MODAL 4: SAVE STOPWATCH SESSION ==================== -->
-    <div id="modal-finish-session" class="hidden fixed inset-0 z-50 bg-rose-950/50 backdrop-blur-xs flex items-end sm:items-center justify-center p-4">
-      <div class="w-full max-w-[400px] bg-white rounded-3xl p-5 shadow-2xl space-y-4 animate-pop">
-        <div class="flex items-center justify-between">
-          <h3 class="text-base font-black text-rose-950">⏱️ Okuma Oturumunu Kaydet</h3>
-          <button onclick="closeModal('modal-finish-session')" class="w-8 h-8 rounded-full bg-rose-50 text-rose-500 font-black text-sm">✕</button>
-        </div>
-        <p class="text-xs font-bold text-rose-600">
-          Harika! Toplam <strong id="session-summary-mins" class="text-rose-800">1 dk</strong> okuma yaptın. Bu sürede kaç sayfa okudun?
-        </p>
-        <div class="space-y-2.5">
-          <select id="timer-book-select" class="w-full bg-rose-50 border border-rose-200 rounded-2xl px-3.5 py-2.5 text-xs font-extrabold text-rose-950"></select>
-          <input type="number" id="session-pages-input" min="0" max="500" placeholder="Okunan sayfa sayısı (örn: 15)" class="w-full bg-rose-50 border border-rose-200 rounded-2xl px-3.5 py-2.5 text-xs font-extrabold text-rose-950" />
-        </div>
-        <button onclick="confirmTimerSession()" class="w-full py-3.5 rounded-2xl bg-emerald-500 text-white font-black text-xs shadow-md active:scale-95 transition">
-          Süreyi ve Sayfayı Kaydet ✓
-        </button>
-      </div>
-    </div>
-
-    <!-- ==================== MODAL 5: LEAVE ROOM CONFIRMATION ==================== -->
-    <div id="modal-leave-room" class="hidden fixed inset-0 z-50 bg-rose-950/50 backdrop-blur-xs flex items-center justify-center p-4">
-      <div class="w-full max-w-[360px] bg-white rounded-3xl p-5 shadow-2xl space-y-4 text-center animate-pop">
-        <div class="w-14 h-14 mx-auto rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center text-2xl">🚪</div>
-        <div class="space-y-1">
-          <h3 class="text-base font-black text-rose-950">Odadan Çıkmak İstiyor Musun?</h3>
-          <p class="text-xs font-semibold text-rose-500 leading-relaxed">
-            Mevcut okuma odasından çıkıp yeni oda kurma veya başka oda kodu girme ekranına döneceksin.
-          </p>
-        </div>
-        <div class="flex gap-2.5 pt-1">
-          <button onclick="closeModal('modal-leave-room')" class="flex-1 py-3 rounded-2xl bg-rose-50 hover:bg-rose-100 text-rose-700 font-black text-xs transition">
-            Vazgeç
-          </button>
-          <button onclick="confirmLeaveRoom()" class="flex-1 py-3 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white font-black text-xs shadow-md transition">
-            Evet, Odadan Çık
-          </button>
-        </div>
-      </div>
-    </div>
-
-  </div>
-
-  <script>
-    // ==================== CUTE FRUIT AVATARS (INLINE SVG) ====================
-    const FRUIT_AVATARS = {
-      cherry: {
-        label: 'Kiraz',
-        svg: `<svg viewBox="0 0 64 64" class="w-full h-full"><path d="M32 10C34 19 25 27 20 35" stroke="#16A34A" stroke-width="3.5" stroke-linecap="round" fill="none"/><path d="M32 10C38 19 43 27 45 36" stroke="#16A34A" stroke-width="3.5" stroke-linecap="round" fill="none"/><path d="M32 10C39 6 47 8 49 14C42 16 36 14 32 10Z" fill="#22C55E"/><circle cx="20" cy="42" r="12" fill="#E11D48"/><circle cx="44" cy="44" r="12" fill="#F43F5E"/><circle cx="17" cy="39" r="2.5" fill="#FFE4E6"/><circle cx="41" cy="41" r="2.5" fill="#FFE4E6"/><path d="M18 44Q20 46 22 44" stroke="#881337" stroke-width="1.8" stroke-linecap="round" fill="none"/><path d="M42 46Q44 48 46 46" stroke="#881337" stroke-width="1.8" stroke-linecap="round" fill="none"/></svg>`
-      },
-      strawberry: {
-        label: 'Çilek',
-        svg: `<svg viewBox="0 0 64 64" class="w-full h-full"><path d="M22 18C26 11 38 11 42 18C36 20 28 20 22 18Z" fill="#22C55E"/><path d="M32 10V17" stroke="#15803D" stroke-width="3" stroke-linecap="round"/><path d="M18 22C18 16 46 16 46 22C46 36 36 52 32 54C28 52 18 36 18 22Z" fill="#FB7185"/><circle cx="26" cy="28" r="1.5" fill="#FFF1F2"/><circle cx="38" cy="28" r="1.5" fill="#FFF1F2"/><circle cx="32" cy="36" r="1.5" fill="#FFF1F2"/><circle cx="27" cy="43" r="1.5" fill="#FFF1F2"/><circle cx="37" cy="43" r="1.5" fill="#FFF1F2"/><path d="M29 31Q32 34 35 31" stroke="#881337" stroke-width="2" stroke-linecap="round" fill="none"/></svg>`
-      },
-      peach: {
-        label: 'Şeftali',
-        svg: `<svg viewBox="0 0 64 64" class="w-full h-full"><path d="M32 14C37 9 45 10 47 15C41 17 36 16 32 14Z" fill="#22C55E"/><path d="M32 18C20 15 14 26 16 38C18 48 28 53 32 54C36 53 46 48 48 38C50 26 44 15 32 18Z" fill="#FDBA74"/><path d="M32 18C30 27 30 42 32 54" stroke="#FB923C" stroke-width="2" fill="none"/><circle cx="26" cy="34" r="2" fill="#7C2D12"/><circle cx="38" cy="34" r="2" fill="#7C2D12"/><path d="M29 38Q32 41 35 38" stroke="#7C2D12" stroke-width="2" stroke-linecap="round" fill="none"/></svg>`
-      },
-      watermelon: {
-        label: 'Karpuz',
-        svg: `<svg viewBox="0 0 64 64" class="w-full h-full"><path d="M10 24C10 40 20 50 32 50C44 50 54 40 54 24Z" fill="#16A34A"/><path d="M14 24C14 37 22 46 32 46C42 46 50 37 50 24Z" fill="#F43F5E"/><circle cx="25" cy="31" r="1.8" fill="#4C0519"/><circle cx="39" cy="31" r="1.8" fill="#4C0519"/><circle cx="32" cy="39" r="1.8" fill="#4C0519"/><path d="M29 34Q32 37 35 34" stroke="#4C0519" stroke-width="2" stroke-linecap="round" fill="none"/></svg>`
-      },
-      apple: {
-        label: 'Elma',
-        svg: `<svg viewBox="0 0 64 64" class="w-full h-full"><path d="M32 17V10" stroke="#78350F" stroke-width="3" stroke-linecap="round"/><path d="M32 13C38 9 44 11 45 15C40 17 35 16 32 13Z" fill="#22C55E"/><path d="M32 20C22 16 14 23 15 36C16 48 24 53 32 51C40 53 48 48 49 36C50 23 42 16 32 20Z" fill="#EF4444"/><circle cx="26" cy="34" r="2" fill="#450A0A"/><circle cx="38" cy="34" r="2" fill="#450A0A"/><path d="M29 39Q32 42 35 39" stroke="#450A0A" stroke-width="2" stroke-linecap="round" fill="none"/></svg>`
-      },
-      raspberry: {
-        label: 'Ahududu',
-        svg: `<svg viewBox="0 0 64 64" class="w-full h-full"><path d="M23 18C27 12 37 12 41 18Z" fill="#22C55E"/><circle cx="26" cy="25" r="6" fill="#EC4899"/><circle cx="38" cy="25" r="6" fill="#EC4899"/><circle cx="32" cy="24" r="6" fill="#F472B6"/><circle cx="24" cy="35" r="6" fill="#DB2777"/><circle cx="40" cy="35" r="6" fill="#DB2777"/><circle cx="32" cy="35" r="6.5" fill="#EC4899"/><circle cx="28" cy="44" r="5.5" fill="#DB2777"/><circle cx="36" cy="44" r="5.5" fill="#DB2777"/><circle cx="32" cy="48" r="5" fill="#BE185D"/></svg>`
-      }
-    };
-
-    // ==================== PASTEL SPINE PALETTE ====================
-    const PASTEL_SPINES = [
-      { id: 'pastel-pink', name: 'Pastel Pembe', bg: '#FFD6E0', border: '#F9BEC7', text: '#881337' },
-      { id: 'pastel-lavender', name: 'Lavanta', bg: '#E2D4F0', border: '#CDB4DB', text: '#4C1D95' },
-      { id: 'pastel-mint', name: 'Nane Yeşili', bg: '#D1F2EB', border: '#A3E4D7', text: '#065F46' },
-      { id: 'pastel-sky', name: 'Bebek Mavisi', bg: '#D6EAF8', border: '#AED6F1', text: '#1E3A8A' },
-      { id: 'pastel-peach', name: 'Şeftali', bg: '#FDEBD0', border: '#FAD7A0', text: '#9A3412' },
-      { id: 'pastel-lemon', name: 'Limon Sarısı', bg: '#FCF3CF', border: '#F9E79F', text: '#854D0E' }
-    ];
-
-    // ==================== STATE & STORAGE ====================
-    const STORAGE_KEY = 'cherryread_profile_v5';
-    const FIREBASE_DB_URL = 'https://cherryread-d2e0e-default-rtdb.firebaseio.com';
-
-    function getTodayDateKey() {
-      return new Date().toISOString().split('T')[0];
-    }
-
-    function generateRoomCode() {
-      const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-      let code = '';
-      for (let i = 0; i < 6; i++) {
-        code += chars.charAt(Math.floor(Math.random() * chars.length));
-      }
-      return code;
-    }
-
-    function createDefaultBooks() {
-      return [
-        { id: 'b1', title: 'Küçük Prens', author: 'Antoine de Saint-Exupéry', totalPages: 112, readPages: 24, colorId: 'pastel-pink' },
-        { id: 'b2', title: 'Şeker Portakalı', author: 'Jose Mauro de Vasconcelos', totalPages: 184, readPages: 184, colorId: 'pastel-mint' },
-        { id: 'b3', title: 'Simyacı', author: 'Paulo Coelho', totalPages: 188, readPages: 45, colorId: 'pastel-lavender' }
-      ];
-    }
-
-    let profile = null;
-    let roomMembers = {};
-    let roomEvents = [];
-    let knownMemberIds = new Set();
-    let demoFriendActive = false;
-
-    let currentTab = 'home';
-    let gateSelectedAvatar = 'cherry';
-    let selectedBookColorId = 'pastel-pink';
-    let viewingShelfOwnerId = null;
-    let activeDetailBookId = null;
-    let nudgeTargetUserId = null;
-    let lastNudgeSenderId = null;
-    let pollInterval = null;
-
-    // Timer state
-    let timerSeconds = 0;
-    let timerInterval = null;
-    let isTimerRunning = false;
-
-    // ==================== REAL-TIME FIREBASE REST SYNC ====================
-    async function pushRoomStateToRelay() {
-      if (!profile) return;
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(profile));
-
-      const myRecord = {
-        userId: profile.userId,
-        name: profile.name,
-        avatar: profile.avatar,
-        dailyGoal: profile.dailyGoal || 30,
-        todayPages: profile.todayPages || 0,
-        todayMinutes: profile.todayMinutes || 0,
-        totalMinutesAllTime: profile.totalMinutesAllTime || 0,
-        streak: profile.streak || 1,
-        lastDate: profile.lastDate || getTodayDateKey(),
-        books: profile.books || [],
-        isReadingNow: isTimerRunning,
-        updatedAt: Date.now()
-      };
-      roomMembers[profile.userId] = myRecord;
-
-      const roomBaseUrl = `${FIREBASE_DB_URL}/rooms/${profile.roomCode}`;
-
-      try {
-        await fetch(`${roomBaseUrl}/members/${profile.userId}.json`, {
-          method: 'PUT',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(myRecord)
-        });
-
-        const eventsMap = {};
-        roomEvents.slice(0, 20).forEach(ev => {
-          if (ev && ev.id) eventsMap[ev.id] = ev;
-        });
-        await fetch(`${roomBaseUrl}/events.json`, {
-          method: 'PATCH',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(eventsMap)
-        });
-
-        await pullRoomStateFromRelay();
-      } catch (err) {
-        // Keep local UI responsive even if offline
-      }
-    }
-
-    async function pullRoomStateFromRelay() {
-      if (!profile) return;
-      const roomBaseUrl = `${FIREBASE_DB_URL}/rooms/${profile.roomCode}`;
-
-      try {
-        const res = await fetch(`${roomBaseUrl}.json`);
-        if (!res.ok) return;
-        const remoteData = await res.json();
-        if (!remoteData) return;
-
-        const normalizedEvents = remoteData.events
-          ? (Array.isArray(remoteData.events) ? remoteData.events : Object.values(remoteData.events))
-          : [];
-
-        processSyncedRoomData({
-          members: remoteData.members || {},
-          events: normalizedEvents
-        });
-      } catch (err) {}
-    }
-
-    function processSyncedRoomData(data) {
-      if (!profile || !data) return;
-
-      if (data.members) {
-        Object.keys(data.members).forEach(uid => {
-          if (uid !== profile.userId && data.members[uid]) {
-            roomMembers[uid] = data.members[uid];
-            if (!knownMemberIds.has(uid)) {
-              knownMemberIds.add(uid);
-              playNotificationChime();
-              showNotificationBanner(
-                data.members[uid].avatar || 'strawberry',
-                `🎉 ${data.members[uid].name} okuma odana katıldı! Artık birlikte okuyorsunuz.`
-              );
-            }
-          }
-        });
-      }
-
-      if (Array.isArray(data.events)) {
-        const seenIds = new Set(roomEvents.map(e => e.id));
-        const incoming = data.events.filter(e => e && e.id && !seenIds.has(e.id));
-        if (incoming.length > 0) {
-          roomEvents = [...incoming, ...roomEvents]
-            .sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0))
-            .slice(0, 20);
-          incoming.forEach(ev => {
-            if (ev.type === 'nudge' && ev.senderId !== profile.userId) {
-              const lastHandled = localStorage.getItem('cherryread_last_nudge');
-              if (lastHandled !== ev.id) {
-                localStorage.setItem('cherryread_last_nudge', ev.id);
-                lastNudgeSenderId = ev.senderId;
-                playNotificationChime();
-                showNotificationBanner(ev.avatar, `${ev.senderName}: "${ev.text}"`, true);
-              }
-            }
-          });
-        }
-      }
-
-      renderAll();
-    }
-
-    function startSyncLoop() {
-      if (pollInterval) clearInterval(pollInterval);
-      if (!profile) return;
-      knownMemberIds = new Set([profile.userId]);
-      roomMembers = { [profile.userId]: { ...profile, updatedAt: Date.now() } };
-      pushRoomStateToRelay();
-      pollInterval = setInterval(() => {
-        if (profile) pullRoomStateFromRelay();
-      }, 2500);
-    }
-
-    // ==================== WEB AUDIO CHIME ====================
-    function playNotificationChime() {
-      try {
-        const AudioCtx = window.AudioContext || window.webkitAudioContext;
-        if (!AudioCtx) return;
-        const ctx = new AudioCtx();
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(660, ctx.currentTime);
-        osc.frequency.exponentialRampToValueAtTime(990, ctx.currentTime + 0.16);
-        gain.gain.setValueAtTime(0.14, ctx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.35);
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start();
-        osc.stop(ctx.currentTime + 0.36);
-        if (navigator.vibrate) navigator.vibrate([120, 60, 120]);
-      } catch (e) {}
-    }
-
-    function showNotificationBanner(avatarKey, text, showReply = false) {
-      const banner = document.getElementById('notification-banner');
-      const avatarEl = document.getElementById('banner-avatar');
-      const textEl = document.getElementById('banner-text');
-      const replyRow = document.getElementById('banner-reply-row');
-
-      avatarEl.innerHTML = (FRUIT_AVATARS[avatarKey] || FRUIT_AVATARS.cherry).svg;
-      textEl.textContent = text;
-      replyRow.classList.toggle('hidden', !showReply);
-      banner.classList.remove('hidden');
-
-      clearTimeout(window._bannerTimer);
-      window._bannerTimer = setTimeout(() => {
-        banner.classList.add('hidden');
-      }, 7000);
-    }
-
-    window.dismissNotificationBanner = () => {
-      document.getElementById('notification-banner').classList.add('hidden');
-    };
-
-    window.sendQuickReply = () => {
-      dismissNotificationBanner();
-      if (!profile) return;
-      const ev = {
-        id: 'ev_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
-        type: 'nudge',
-        senderId: profile.userId,
-        senderName: profile.name,
-        avatar: profile.avatar,
-        text: 'Ben de okuyorum! 📖🍒',
-        timestamp: Date.now()
-      };
-      roomEvents.unshift(ev);
-      pushRoomStateToRelay();
-      showNotificationBanner(profile.avatar, 'Hızlı yanıt gönderildi! 🍒');
-    };
-
-    // ==================== ROOM GATE & LEAVE ROOM ====================
-    function renderGateFruitGrid() {
-      const grid = document.getElementById('gate-fruit-grid');
-      if (!grid) return;
-      grid.innerHTML = Object.entries(FRUIT_AVATARS).map(([key, item]) => {
-        const isSelected = gateSelectedAvatar === key;
-        return `
-          <button type="button" onclick="selectGateAvatar('${key}')" class="p-2 rounded-2xl border-2 flex flex-col items-center justify-center transition ${isSelected ? 'border-rose-500 bg-rose-100 scale-105 shadow-xs' : 'border-rose-100 bg-rose-50/50 hover:bg-rose-50'}">
-            <div class="w-8 h-8">${item.svg}</div>
-          </button>
-        `;
-      }).join('');
-    }
-
-    window.selectGateAvatar = (key) => {
-      gateSelectedAvatar = key;
-      renderGateFruitGrid();
-    };
-
-    window.createNewRoom = () => {
-      const nameInput = document.getElementById('gate-nickname-input').value.trim();
-      if (!nameInput) {
-        showNotificationBanner('cherry', 'Lütfen önce takma adını yaz! 🍒');
-        document.getElementById('gate-nickname-input').focus();
-        return;
-      }
-      const code = generateRoomCode();
-      enterRoomWithProfile(nameInput, gateSelectedAvatar, code, true);
-    };
-
-    window.joinExistingRoom = async () => {
-      const nameInput = document.getElementById('gate-nickname-input').value.trim();
-      const codeInput = document.getElementById('gate-room-code-input').value.trim().toUpperCase();
-      if (!nameInput) {
-        showNotificationBanner('cherry', 'Lütfen önce takma adını yaz! 🍒');
-        document.getElementById('gate-nickname-input').focus();
-        return;
-      }
-      if (codeInput.length !== 6) {
-        showNotificationBanner('cherry', 'Lütfen 6 haneli oda kodunu eksiksiz gir!');
-        document.getElementById('gate-room-code-input').focus();
-        return;
-      }
-
-      try {
-        const checkRes = await fetch(`${FIREBASE_DB_URL}/rooms/${codeInput}.json`);
-        const existingRoom = checkRes.ok ? await checkRes.json() : null;
-        if (!existingRoom || !existingRoom.members) {
-          showNotificationBanner('cherry', `"${codeInput}" kodlu aktif bir oda bulunamadı. Kodu kontrol et!`);
-          return;
-        }
-      } catch (e) {}
-
-      enterRoomWithProfile(nameInput, gateSelectedAvatar, codeInput, false);
-    };
-
-    function enterRoomWithProfile(name, avatar, roomCode, isCreator) {
-      const userId = 'u_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
-      profile = {
-        userId,
-        name,
-        avatar,
-        roomCode,
-        dailyGoal: 30,
-        todayPages: 0,
-        todayMinutes: 0,
-        totalMinutesAllTime: 0,
-        streak: 1,
-        lastDate: getTodayDateKey(),
-        books: createDefaultBooks()
-      };
-      viewingShelfOwnerId = userId;
-      roomEvents = [{
-        id: 'ev_' + Date.now(),
-        type: 'join',
-        senderId: userId,
-        senderName: name,
-        avatar,
-        text: isCreator ? `${name} özel okuma odasını oluşturdu ✨` : `${name} okuma odasına katıldı 🎉`,
-        timestamp: Date.now()
-      }];
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(profile));
-      startSyncLoop();
-      renderAll();
-    }
-
-    window.toggleDemoFriend = () => {
-      if (!profile) return;
-      demoFriendActive = !demoFriendActive;
-      const demoId = 'demo_friend_01';
-      if (demoFriendActive) {
-        roomMembers[demoId] = {
-          userId: demoId,
-          name: 'Ece (Demo)',
-          avatar: 'cherry',
-          dailyGoal: 30,
-          todayPages: 22,
-          todayMinutes: 35,
-          totalMinutesAllTime: 185,
-          streak: 4,
-          isReadingNow: true,
-          books: [
-            { id: 'db1', title: 'Gurur ve Önyargı', author: 'Jane Austen', totalPages: 424, readPages: 210, colorId: 'pastel-lavender' },
-            { id: 'db2', title: 'Satranç', author: 'Stefan Zweig', totalPages: 84, readPages: 84, colorId: 'pastel-peach' },
-            { id: 'db3', title: 'Kürk Mantolu Madonna', author: 'Sabahattin Ali', totalPages: 160, readPages: 95, colorId: 'pastel-pink' }
-          ],
-          updatedAt: Date.now()
-        };
-        playNotificationChime();
-        showNotificationBanner('cherry', '🎉 Ece (Demo) okuma odana katıldı! Rafına da göz atabilirsin.');
-      } else {
-        delete roomMembers[demoId];
-        if (viewingShelfOwnerId === demoId) viewingShelfOwnerId = profile.userId;
-      }
-      renderAll();
-    };
-
-    window.openLeaveRoomModal = () => {
-      document.getElementById('modal-leave-room').classList.remove('hidden');
-    };
-
-    window.confirmLeaveRoom = async () => {
-      closeModal('modal-leave-room');
-      if (pollInterval) {
-        clearInterval(pollInterval);
-        pollInterval = null;
-      }
-      if (isTimerRunning) {
-        isTimerRunning = false;
-        clearInterval(timerInterval);
-      }
-      if (profile && profile.roomCode && profile.userId) {
-        try {
-          await fetch(`${FIREBASE_DB_URL}/rooms/${profile.roomCode}/members/${profile.userId}.json`, {
-            method: 'DELETE'
-          });
-        } catch (e) {}
-      }
-      localStorage.removeItem(STORAGE_KEY);
-      localStorage.removeItem('cherryread_last_nudge');
-      profile = null;
-      roomMembers = {};
-      roomEvents = [];
-      knownMemberIds = new Set();
-      demoFriendActive = false;
-      viewingShelfOwnerId = null;
-      activeDetailBookId = null;
-      document.getElementById('gate-nickname-input').value = '';
-      document.getElementById('gate-room-code-input').value = '';
-      renderAll();
-    };
-
-    // ==================== COPY CODE & INVITE LINK ====================
-    function copyTextFallback(text) {
-      const ta = document.createElement('textarea');
-      ta.value = text;
-      ta.style.position = 'fixed';
-      ta.style.opacity = '0';
-      document.body.appendChild(ta);
-      ta.select();
-      try { document.execCommand('copy'); } catch (e) {}
-      document.body.removeChild(ta);
-    }
-
-    window.copyRoomCode = () => {
-      if (!profile) return;
-      copyTextFallback(profile.roomCode);
-      showNotificationBanner(profile.avatar, `Oda kodun kopyalandı: ${profile.roomCode} 🔑`);
-    };
-
-    window.copyInviteLink = () => {
-      if (!profile) return;
-      const baseUrl = window.location.href.split('?')[0];
-      const inviteUrl = `${baseUrl}?room=${profile.roomCode}`;
-      copyTextFallback(inviteUrl);
-      showNotificationBanner(profile.avatar, `Davet linki kopyalandı! Arkadaşına gönder (${profile.roomCode}) 🍒`);
-    };
-
-    // ==================== NAVIGATION & MODALS ====================
-    window.switchTab = (tabName) => {
-      currentTab = tabName;
-      ['home', 'books', 'profile'].forEach(t => {
-        const sec = document.getElementById(`tab-${t}`);
-        const nav = document.getElementById(`nav-${t}`);
-        if (sec) sec.classList.toggle('hidden', t !== tabName);
-        if (nav) {
-          nav.classList.toggle('text-rose-600', t === tabName);
-          nav.classList.toggle('font-black', t === tabName);
-          nav.classList.toggle('text-rose-300', t !== tabName);
-          nav.classList.toggle('font-bold', t !== tabName);
-        }
-      });
-      renderAll();
-    };
-
-    window.closeModal = (modalId) => {
-      const el = document.getElementById(modalId);
-      if (el) el.classList.add('hidden');
-    };
-
-    // ==================== BOOK PROGRESS & QUICK ADD ====================
-    function addPagesToBook(bookId, pagesToAdd, extraMinutes = 0) {
-      if (!profile || pagesToAdd <= 0) return;
-      const book = profile.books.find(b => b.id === bookId);
-      if (!book) return;
-
-      const beforePages = book.readPages;
-      book.readPages = Math.min(book.totalPages, book.readPages + pagesToAdd);
-      const actualAdded = book.readPages - beforePages;
-
-      profile.todayPages = (profile.todayPages || 0) + actualAdded;
-      profile.todayMinutes = (profile.todayMinutes || 0) + extraMinutes;
-      profile.totalMinutesAllTime = (profile.totalMinutesAllTime || 0) + extraMinutes;
-
-      const justFinished = beforePages < book.totalPages && book.readPages >= book.totalPages;
-      roomEvents.unshift({
-        id: 'ev_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
-        type: 'progress',
-        senderId: profile.userId,
-        senderName: profile.name,
-        avatar: profile.avatar,
-        text: justFinished
-          ? `${profile.name}, "${book.title}" kitabını bitirdi! 🎉📚`
-          : `${profile.name}, "${book.title}" kitabından +${actualAdded} sayfa okudu 📖`,
-        timestamp: Date.now()
-      });
-
-      pushRoomStateToRelay();
-      renderAll();
-      showNotificationBanner(profile.avatar, justFinished ? `Tebrikler! "${book.title}" bitti! 🎉` : `+${actualAdded} sayfa eklendi! 🍒`);
-    }
-
-    window.handleQuickAddPages = () => {
-      const selectEl = document.getElementById('quick-book-select');
-      const inputEl = document.getElementById('quick-pages-input');
-      const bookId = selectEl.value;
-      const pages = parseInt(inputEl.value, 10);
-      if (!bookId) {
-        showNotificationBanner('cherry', 'Önce Kitaplık sekmesinden bir kitap ekle! 📚');
-        return;
-      }
-      if (!pages || pages <= 0) {
-        showNotificationBanner('cherry', 'Lütfen geçerli bir sayfa sayısı gir!');
-        inputEl.focus();
-        return;
-      }
-      inputEl.value = '';
-      addPagesToBook(bookId, pages, 0);
-    };
-
-    // ==================== STOPWATCH LOGIC ====================
-    function formatSeconds(sec) {
-      const hrs = String(Math.floor(sec / 3600)).padStart(2, '0');
-      const mins = String(Math.floor((sec % 3600) / 60)).padStart(2, '0');
-      const secs = String(sec % 60).padStart(2, '0');
-      return `${hrs}:${mins}:${secs}`;
-    }
-
-    function updateTimerUI() {
-      const display = document.getElementById('timer-display');
-      const startBtn = document.getElementById('timer-start-btn');
-      const finishBtn = document.getElementById('timer-finish-btn');
-      const badge = document.getElementById('timer-status-badge');
-
-      if (display) display.textContent = formatSeconds(timerSeconds);
-      if (startBtn) {
-        startBtn.textContent = isTimerRunning ? '⏸ Duraklat' : (timerSeconds > 0 ? '▶ Devam Et' : '▶ Başlat');
-      }
-      if (finishBtn) {
-        finishBtn.classList.toggle('hidden', timerSeconds === 0);
-      }
-      if (badge) {
-        badge.textContent = isTimerRunning ? '● Okuyor' : (timerSeconds > 0 ? 'Duraklatıldı' : 'Hazır');
-        badge.className = isTimerRunning
-          ? 'text-[10px] font-extrabold bg-emerald-50 text-emerald-600 px-2.5 py-1 rounded-full border border-emerald-200'
-          : 'text-[10px] font-extrabold bg-rose-50 text-rose-500 px-2.5 py-1 rounded-full border border-rose-100';
-      }
-    }
-
-    window.toggleTimer = () => {
-      if (isTimerRunning) {
-        isTimerRunning = false;
-        clearInterval(timerInterval);
-      } else {
-        isTimerRunning = true;
-        timerInterval = setInterval(() => {
-          timerSeconds++;
-          updateTimerUI();
-        }, 1000);
-      }
-      updateTimerUI();
-      pushRoomStateToRelay();
-    };
-
-    window.resetTimer = () => {
-      isTimerRunning = false;
-      clearInterval(timerInterval);
-      timerSeconds = 0;
-      updateTimerUI();
-      pushRoomStateToRelay();
-    };
-
-    window.openFinishSessionModal = () => {
-      if (isTimerRunning) {
-        isTimerRunning = false;
-        clearInterval(timerInterval);
-        updateTimerUI();
-      }
-      const mins = Math.max(1, Math.round(timerSeconds / 60));
-      document.getElementById('session-summary-mins').textContent = `${mins} dk`;
-      const select = document.getElementById('timer-book-select');
-      select.innerHTML = (profile.books || []).map(b => `<option value="${b.id}">${b.title}</option>`).join('');
-      document.getElementById('session-pages-input').value = '';
-      document.getElementById('modal-finish-session').classList.remove('hidden');
-    };
-
-    window.confirmTimerSession = () => {
-      const mins = Math.max(1, Math.round(timerSeconds / 60));
-      const bookId = document.getElementById('timer-book-select').value;
-      const pages = parseInt(document.getElementById('session-pages-input').value, 10) || 0;
-      closeModal('modal-finish-session');
-      timerSeconds = 0;
-      updateTimerUI();
-
-      if (bookId && pages > 0) {
-        addPagesToBook(bookId, pages, mins);
-      } else {
-        profile.todayMinutes = (profile.todayMinutes || 0) + mins;
-        profile.totalMinutesAllTime = (profile.totalMinutesAllTime || 0) + mins;
-        roomEvents.unshift({
-          id: 'ev_' + Date.now(),
-          type: 'timer',
-          senderId: profile.userId,
-          senderName: profile.name,
-          avatar: profile.avatar,
-          text: `${profile.name}, ${mins} dakika odaklanarak kitap okudu ⏱️🍒`,
-          timestamp: Date.now()
-        });
-        pushRoomStateToRelay();
-        renderAll();
-        showNotificationBanner(profile.avatar, `${mins} dakikalık okuma süren kaydedildi! 🍒`);
-      }
-    };
-
-    // ==================== BOOKSHELF & SPINE MODALS ====================
-    window.selectShelfOwner = (ownerId) => {
-      viewingShelfOwnerId = ownerId;
-      renderBooksTab();
-    };
-
-    window.openBookDetailModal = (ownerId, bookId) => {
-      const member = ownerId === profile.userId ? profile : roomMembers[ownerId];
-      if (!member) return;
-      const book = (member.books || []).find(b => b.id === bookId);
-      if (!book) return;
-
-      activeDetailBookId = bookId;
-      const palette = PASTEL_SPINES.find(p => p.id === book.colorId) || PASTEL_SPINES[0];
-      const pct = Math.min(100, Math.round((book.readPages / book.totalPages) * 100));
-
-      const coverEl = document.getElementById('detail-book-cover');
-      coverEl.style.backgroundColor = palette.bg;
-      coverEl.style.borderColor = palette.border;
-      coverEl.style.color = palette.text;
-
-      document.getElementById('detail-book-status').textContent = pct >= 100 ? 'Tamamlandı 🎉' : 'Okunuyor';
-      document.getElementById('detail-book-title').textContent = book.title;
-      document.getElementById('detail-book-author').textContent = book.author || 'Bilinmeyen Yazar';
-      document.getElementById('detail-book-pages-text').textContent = `${book.readPages} / ${book.totalPages} sf (%${pct})`;
-      document.getElementById('detail-book-progress-bar').style.width = `${pct}%`;
-
-      const isMine = ownerId === profile.userId;
-      document.getElementById('detail-owner-controls').classList.toggle('hidden', !isMine);
-      document.getElementById('modal-book-detail').classList.remove('hidden');
-    };
-
-    window.addPagesToActiveDetailBook = (amount) => {
-      if (!activeDetailBookId) return;
-      addPagesToBook(activeDetailBookId, amount, 0);
-      openBookDetailModal(profile.userId, activeDetailBookId);
-    };
-
-    window.addCustomPagesToDetailBook = () => {
-      const input = document.getElementById('detail-custom-pages');
-      const val = parseInt(input.value, 10);
-      if (!val || val <= 0) return;
-      input.value = '';
-      addPagesToActiveDetailBook(val);
-    };
-
-    window.deleteActiveDetailBook = () => {
-      if (!profile || !activeDetailBookId) return;
-      profile.books = profile.books.filter(b => b.id !== activeDetailBookId);
-      closeModal('modal-book-detail');
-      pushRoomStateToRelay();
-      renderAll();
-      showNotificationBanner(profile.avatar, 'Kitap raftan kaldırıldı.');
-    };
-
-    window.openAddBookModal = () => {
-      document.getElementById('new-book-title').value = '';
-      document.getElementById('new-book-author').value = '';
-      document.getElementById('new-book-pages').value = '';
-      renderPastelPicker();
-      document.getElementById('modal-add-book').classList.remove('hidden');
-    };
-
-    function renderPastelPicker() {
-      const grid = document.getElementById('pastel-picker-grid');
-      if (!grid) return;
-      grid.innerHTML = PASTEL_SPINES.map(c => {
-        const active = c.id === selectedBookColorId;
-        return `
-          <button type="button" onclick="selectPastelColor('${c.id}')" style="background-color:${c.bg}; color:${c.text}; border-color:${active ? '#E11D48' : c.border};" class="px-3 py-1.5 rounded-xl border-2 text-[11px] font-extrabold transition ${active ? 'scale-105 shadow-xs' : ''}">
-            ${c.name}
-          </button>
-        `;
-      }).join('');
-    }
-
-    window.selectPastelColor = (colorId) => {
-      selectedBookColorId = colorId;
-      renderPastelPicker();
-    };
-
-    window.saveNewBook = () => {
-      const title = document.getElementById('new-book-title').value.trim();
-      const author = document.getElementById('new-book-author').value.trim();
-      const totalPages = parseInt(document.getElementById('new-book-pages').value, 10);
-      if (!title) {
-        showNotificationBanner('cherry', 'Lütfen kitap adını yaz!');
-        return;
-      }
-      if (!totalPages || totalPages <= 0) {
-        showNotificationBanner('cherry', 'Lütfen toplam sayfa sayısını gir!');
-        return;
-      }
-      const newBook = {
-        id: 'b_' + Date.now(),
-        title,
-        author: author || 'Belirtilmedi',
-        totalPages,
-        readPages: 0,
-        colorId: selectedBookColorId
-      };
-      profile.books.unshift(newBook);
-      viewingShelfOwnerId = profile.userId;
-      closeModal('modal-add-book');
-      pushRoomStateToRelay();
-      renderAll();
-      showNotificationBanner(profile.avatar, `"${title}" pastel rafına eklendi! 📚🍒`);
-    };
-
-    // ==================== NUDGE FRIEND ====================
-    window.openNudgeModal = (targetUserId) => {
-      const target = roomMembers[targetUserId];
-      if (!target) return;
-      nudgeTargetUserId = targetUserId;
-      document.getElementById('nudge-target-name').textContent = target.name;
-      document.getElementById('custom-nudge-input').value = '';
-      document.getElementById('modal-nudge').classList.remove('hidden');
-    };
-
-    window.sendNudge = (messageText) => {
-      closeModal('modal-nudge');
-      if (!profile) return;
-      const ev = {
-        id: 'ev_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
-        type: 'nudge',
-        senderId: profile.userId,
-        senderName: profile.name,
-        avatar: profile.avatar,
-        text: messageText,
-        timestamp: Date.now()
-      };
-      roomEvents.unshift(ev);
-      pushRoomStateToRelay();
-      renderAll();
-      showNotificationBanner(profile.avatar, `Dürtme gönderildi: "${messageText}" 🔔`);
-    };
-
-    window.sendCustomNudge = () => {
-      const input = document.getElementById('custom-nudge-input');
-      const txt = input.value.trim();
-      if (!txt) return;
-      input.value = '';
-      sendNudge(txt);
-    };
-
-    // ==================== PROFILE EDITING ====================
-    window.updateUserName = (newName) => {
-      if (!profile) return;
-      const trimmed = newName.trim();
-      if (trimmed) {
-        profile.name = trimmed;
-        pushRoomStateToRelay();
-        renderHeaderAndMyProfile();
-        renderBooksTab();
-      }
-    };
-
-    window.selectProfileFruit = (fruitKey) => {
-      if (!profile) return;
-      profile.avatar = fruitKey;
-      pushRoomStateToRelay();
-      renderAll();
-    };
-
-    // ==================== RENDER FUNCTIONS ====================
-    function renderHeaderAndMyProfile() {
-      if (!profile) return;
-      const avatarObj = FRUIT_AVATARS[profile.avatar] || FRUIT_AVATARS.cherry;
-      const totalReadPages = (profile.books || []).reduce((sum, b) => sum + (b.readPages || 0), 0);
-
-      document.getElementById('header-room-code').textContent = profile.roomCode;
-      document.getElementById('header-streak').textContent = `${profile.streak || 1}G`;
-      document.getElementById('header-user-avatar').innerHTML = avatarObj.svg;
-      document.getElementById('header-user-name').textContent = profile.name;
-
-      document.getElementById('home-my-avatar').innerHTML = avatarObj.svg;
-      document.getElementById('home-my-name').textContent = profile.name;
-      document.getElementById('home-my-today-pages').textContent = profile.todayPages || 0;
-      document.getElementById('home-my-total-pages').textContent = totalReadPages;
-      document.getElementById('home-my-total-mins').textContent = profile.totalMinutesAllTime || 0;
-
-      document.getElementById('home-daily-goal-badge').textContent = `Hedef: ${profile.todayPages || 0} / ${profile.dailyGoal || 30} sf`;
-
-      const quickSelect = document.getElementById('quick-book-select');
-      const currentVal = quickSelect.value;
-      quickSelect.innerHTML = (profile.books || []).length
-        ? profile.books.map(b => `<option value="${b.id}">${b.title} (${b.readPages}/${b.totalPages})</option>`).join('')
-        : `<option value="">Önce kitap ekle...</option>`;
-      if (currentVal && profile.books.some(b => b.id === currentVal)) {
-        quickSelect.value = currentVal;
-      }
-    }
-
-    function renderRoomMembers() {
-      if (!profile) return;
-      const allMembers = Object.values(roomMembers);
-      const friends = allMembers.filter(m => m.userId !== profile.userId);
-      const totalCount = 1 + friends.length;
-
-      document.getElementById('room-member-count').textContent = totalCount;
-      document.getElementById('profile-member-ratio').textContent = `${totalCount}/2`;
-
-      const container = document.getElementById('room-members-list');
-      if (friends.length === 0) {
-        container.innerHTML = `
-          <div class="bg-gradient-to-br from-rose-500 to-red-600 rounded-3xl p-4 text-white shadow-md shadow-rose-200 space-y-3">
-            <div class="flex items-center justify-between gap-2">
-              <div>
-                <span class="text-[10px] font-black uppercase tracking-wider bg-white/20 px-2.5 py-0.5 rounded-full">Arkadaşın Bekleniyor (1/2)</span>
-                <h3 class="text-base font-black mt-1">Oda Kodun: ${profile.roomCode}</h3>
-                <p class="text-[11px] text-rose-100 leading-snug mt-0.5">
-                  Arkadaşın kendi telefonundan kodu girdiğinde burada canlı görünecek!
-                </p>
-              </div>
-              <button onclick="copyInviteLink()" class="bg-white text-rose-600 font-black text-xs px-3.5 py-2.5 rounded-2xl shadow-sm active:scale-95 transition shrink-0">
-                🔗 Davet Et
-              </button>
-            </div>
-            <div class="pt-2 border-t border-white/15 flex items-center justify-between gap-2">
-              <span class="text-[11px] text-rose-100">Arkadaşın gelmeden test etmek ister misin?</span>
-              <button onclick="toggleDemoFriend()" class="bg-rose-950/35 hover:bg-rose-950/50 text-white text-[11px] font-extrabold px-3 py-1.5 rounded-xl border border-white/20 transition">
-                Demo Arkadaş Test Et ✨
-              </button>
-            </div>
-          </div>
-        `;
-      } else {
-        container.innerHTML = friends.map(friend => {
-          const av = FRUIT_AVATARS[friend.avatar] || FRUIT_AVATARS.cherry;
-          const pct = Math.min(100, Math.round(((friend.todayPages || 0) / (friend.dailyGoal || 30)) * 100));
-          const activeBook = (friend.books || []).find(b => b.readPages < b.totalPages) || (friend.books || [])[0];
-          return `
-            <div class="bg-white rounded-3xl p-4 border-2 border-rose-200 shadow-sm space-y-3">
-              <div class="flex items-center justify-between gap-2">
-                <div class="flex items-center gap-3 min-w-0">
-                  <div class="w-12 h-12 rounded-2xl bg-rose-100 p-1.5 shrink-0">${av.svg}</div>
-                  <div class="min-w-0">
-                    <div class="flex items-center gap-1.5">
-                      <h3 class="text-sm font-black text-rose-950 truncate">${friend.name}</h3>
-                      <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full ${friend.isReadingNow ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-50 text-rose-500'}">
-                        ${friend.isReadingNow ? '📖 Şu an okuyor' : '● Odada'}
-                      </span>
-                    </div>
-                    <p class="text-[11px] font-semibold text-rose-400 truncate">
-                      ${activeBook ? `Okuyor: ${activeBook.title} (${activeBook.readPages}/${activeBook.totalPages})` : 'Henüz kitap seçmedi'}
-                    </p>
-                  </div>
-                </div>
-                <button onclick="openNudgeModal('${friend.userId}')" class="px-3.5 py-2 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white font-black text-xs shadow-xs active:scale-95 transition shrink-0">
-                  Dürt 🔔
-                </button>
-              </div>
-
-              <div class="space-y-1">
-                <div class="flex justify-between text-[11px] font-extrabold text-rose-600">
-                  <span>Bugün: ${friend.todayPages || 0} / ${friend.dailyGoal || 30} sf</span>
-                  <span>🔥 ${friend.streak || 1}G Seri</span>
-                </div>
-                <div class="w-full h-2.5 bg-rose-100 rounded-full overflow-hidden">
-                  <div class="h-full bg-gradient-to-r from-rose-500 to-red-500 rounded-full transition-all" style="width: ${pct}%"></div>
-                </div>
-              </div>
-
-              <div class="flex justify-between items-center pt-1">
-                ${friend.userId === 'demo_friend_01' ? `<button onclick="toggleDemoFriend()" class="text-[10px] font-bold text-rose-400 underline">Demo Arkadaşı Kaldır</button>` : `<span></span>`}
-                <button onclick="viewingShelfOwnerId='${friend.userId}'; switchTab('books');" class="text-xs font-extrabold text-rose-600 hover:text-rose-700">
-                  Rafını Gör →
-                </button>
-              </div>
-            </div>
-          `;
-        }).join('');
-      }
-
-      // Profile tab member list
-      const profileMembersEl = document.getElementById('profile-room-members');
-      if (profileMembersEl) {
-        const list = [profile, ...friends];
-        profileMembersEl.innerHTML = list.map(m => {
-          const av = FRUIT_AVATARS[m.avatar] || FRUIT_AVATARS.cherry;
-          const isMe = m.userId === profile.userId;
-          return `
-            <div class="flex items-center justify-between bg-rose-50/70 border border-rose-100 rounded-2xl p-2.5">
-              <div class="flex items-center gap-2.5">
-                <div class="w-9 h-9 rounded-xl bg-white p-1 border border-rose-100">${av.svg}</div>
-                <div>
-                  <span class="text-xs font-black text-rose-950 block">${m.name} ${isMe ? '(Sen)' : ''}</span>
-                  <span class="text-[10px] font-bold text-rose-400">Bugün ${m.todayPages || 0} sayfa okudu</span>
-                </div>
-              </div>
-              <span class="text-[10px] font-extrabold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full">Aktif</span>
-            </div>
-          `;
-        }).join('');
-      }
-    }
-
-    function renderActivityFeed() {
-      const listEl = document.getElementById('activity-feed-list');
-      if (!listEl) return;
-      if (!roomEvents.length) {
-        listEl.innerHTML = `<p class="text-xs font-semibold text-rose-300 text-center py-3">Henüz oda hareketi yok.</p>`;
-        return;
-      }
-      listEl.innerHTML = roomEvents.slice(0, 10).map(ev => {
-        const av = FRUIT_AVATARS[ev.avatar] || FRUIT_AVATARS.cherry;
-        return `
-          <div class="flex items-center gap-2.5 bg-rose-50/60 rounded-2xl p-2.5 border border-rose-100/70">
-            <div class="w-7 h-7 rounded-xl bg-white p-1 shrink-0">${av.svg}</div>
-            <p class="text-[11px] font-bold text-rose-900 leading-snug flex-1">${ev.text}</p>
-          </div>
-        `;
-      }).join('');
-    }
-
-    function renderBooksTab() {
-      if (!profile) return;
-      const friends = Object.values(roomMembers).filter(m => m.userId !== profile.userId);
-      const owners = [profile, ...friends];
-      if (!viewingShelfOwnerId || !owners.some(o => o.userId === viewingShelfOwnerId)) {
-        viewingShelfOwnerId = profile.userId;
-      }
-
-      const tabsEl = document.getElementById('shelf-owner-tabs');
-      tabsEl.innerHTML = owners.map(o => {
-        const isSelected = o.userId === viewingShelfOwnerId;
-        const av = FRUIT_AVATARS[o.avatar] || FRUIT_AVATARS.cherry;
-        return `
-          <button onclick="selectShelfOwner('${o.userId}')" class="flex-1 py-2 px-3 rounded-xl flex items-center justify-center gap-1.5 text-xs font-black transition ${isSelected ? 'bg-white text-rose-600 shadow-xs' : 'text-rose-500 hover:text-rose-700'}">
-            <span class="w-5 h-5 inline-block">${av.svg}</span>
-            <span class="truncate">${o.userId === profile.userId ? `${o.name} (Sen)` : o.name}</span>
-          </button>
-        `;
-      }).join('');
-
-      const activeOwner = owners.find(o => o.userId === viewingShelfOwnerId) || profile;
-      const books = activeOwner.books || [];
-      const container = document.getElementById('bookshelves-container');
-
-      if (!books.length) {
-        container.innerHTML = `
-          <div class="bg-white rounded-3xl p-8 text-center border border-rose-100 space-y-2">
-            <div class="text-3xl">📚</div>
-            <p class="text-xs font-extrabold text-rose-700">Bu rafta henüz kitap yok.</p>
-          </div>
-        `;
-        return;
-      }
-
-      // Group books into rows of 5 spines per wooden shelf
-      const shelves = [];
-      for (let i = 0; i < books.length; i += 5) {
-        shelves.push(books.slice(i, i + 5));
-      }
-
-      container.innerHTML = shelves.map(rowBooks => {
-        const spinesHTML = rowBooks.map((book, idx) => {
-          const palette = PASTEL_SPINES.find(p => p.id === book.colorId) || PASTEL_SPINES[idx % PASTEL_SPINES.length];
-          const pct = Math.min(100, Math.round((book.readPages / book.totalPages) * 100));
-          const heights = ['h-40', 'h-44', 'h-36', 'h-42', 'h-40'];
-          const hClass = heights[idx % heights.length];
-          return `
-            <button onclick="openBookDetailModal('${activeOwner.userId}', '${book.id}')" style="background-color:${palette.bg}; border-color:${palette.border}; color:${palette.text};" class="book-spine ${hClass} w-12 sm:w-14 rounded-t-xl border-2 px-1 py-2.5 flex flex-col items-center justify-between cursor-pointer select-none relative">
-              <span class="text-[11px] font-black tracking-tight leading-tight line-clamp-2 overflow-hidden">${book.title}</span>
-              <span class="text-[9px] font-extrabold opacity-80 mt-1">${pct >= 100 ? '✓' : `%${pct}`}</span>
-            </button>
-          `;
-        }).join('');
-
-        return `
-          <div class="space-y-0">
-            <div class="px-4 flex items-end justify-center gap-2 min-h-[176px]">
-              ${spinesHTML}
-            </div>
-            <div class="shelf-ledge h-4 rounded-xl w-full"></div>
-          </div>
-        `;
-      }).join('');
-    }
-
-    function renderProfileTab() {
-      if (!profile) return;
-      document.getElementById('profile-room-code').textContent = profile.roomCode;
-      const av = FRUIT_AVATARS[profile.avatar] || FRUIT_AVATARS.cherry;
-      document.getElementById('profile-preview-avatar').innerHTML = av.svg;
-
-      const nameInput = document.getElementById('profile-name-input');
-      if (document.activeElement !== nameInput) {
-        nameInput.value = profile.name;
-      }
-
-      const fruitGrid = document.getElementById('fruit-avatar-grid');
-      fruitGrid.innerHTML = Object.entries(FRUIT_AVATARS).map(([key, item]) => {
-        const active = profile.avatar === key;
-        return `
-          <button type="button" onclick="selectProfileFruit('${key}')" class="p-2.5 rounded-2xl border-2 flex flex-col items-center gap-1 transition ${active ? 'border-rose-500 bg-rose-100/80 shadow-xs' : 'border-rose-100 bg-rose-50/40 hover:bg-rose-50'}">
-            <div class="w-9 h-9">${item.svg}</div>
-            <span class="text-[11px] font-extrabold text-rose-900">${item.label}</span>
-          </button>
-        `;
-      }).join('');
-
-      const totalBooks = (profile.books || []).length;
-      const totalPages = (profile.books || []).reduce((s, b) => s + (b.readPages || 0), 0);
-      document.getElementById('stat-total-books').textContent = totalBooks;
-      document.getElementById('stat-total-pages').textContent = totalPages;
-      document.getElementById('stat-total-mins').textContent = profile.totalMinutesAllTime || 0;
-    }
-
-    function renderAll() {
-      const gate = document.getElementById('room-gate-screen');
-      if (!profile) {
-        gate.classList.remove('hidden');
-        renderGateFruitGrid();
-        return;
-      }
-      gate.classList.add('hidden');
-      renderHeaderAndMyProfile();
-      renderRoomMembers();
-      renderActivityFeed();
-      renderBooksTab();
-      renderProfileTab();
-    }
-
-    // ==================== INITIALIZATION ====================
-    window.addEventListener('DOMContentLoaded', () => {
-      try {
-        const saved = localStorage.getItem(STORAGE_KEY);
-        if (saved) {
-          profile = JSON.parse(saved);
-          if (profile && profile.lastDate !== getTodayDateKey()) {
-            profile.todayPages = 0;
-            profile.todayMinutes = 0;
-            profile.lastDate = getTodayDateKey();
-          }
-        }
-      } catch (e) {
-        profile = null;
-      }
-
-      // Check ?room=XXXXXX in URL
-      const urlParams = new URLSearchParams(window.location.search);
-      const roomParam = urlParams.get('room');
-      if (roomParam && !profile) {
-        const codeInput = document.getElementById('gate-room-code-input');
-        if (codeInput) codeInput.value = roomParam.toUpperCase().slice(0, 6);
-      }
-
-      if (profile) {
-        viewingShelfOwnerId = profile.userId;
-        startSyncLoop();
-      }
-      renderAll();
-    });
-  </script>
-</body>
-</html>
+          <input type="text" id="custom-nudge-input" maxlength="80" placeholder="Kendi tatlı mesajını yaz..." class="flex-
